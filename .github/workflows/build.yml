@@ -13,6 +13,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Fix AndroidManifest
+        run: |
+          URL="http://schemas.android""."com/apk/res/android
+          sed -i "s|http://android.com|$URL|g" app/src/main/AndroidManifest.xml
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
